@@ -1,0 +1,40 @@
+{
+  "name": "odd-rhymes-test-framework",
+  "version": "1.0.0",
+  "description": "Enterprise-grade API & UI Test Automation Framework by Odd Rhymes (PTY) Ltd",
+  "author": "Odd Rhymes (PTY) Ltd <hello@oddrhymes.com>",
+  "license": "MIT",
+  "scripts": {
+    "test": "jest --runInBand",
+    "test:api": "jest --testPathPattern=tests/api --runInBand",
+    "test:ui": "jest --testPathPattern=tests/ui --runInBand",
+    "test:smoke": "jest --testNamePattern=@smoke --runInBand",
+    "test:regression": "jest --testNamePattern=@regression --runInBand",
+    "test:report": "jest --runInBand && npm run report:generate",
+    "report:generate": "allure generate allure-results --clean -o allure-report",
+    "report:open": "allure open allure-report",
+    "lint": "eslint src/**/*.ts tests/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "dotenv": "^16.4.1",
+    "selenium-webdriver": "^4.17.0",
+    "winston": "^3.11.0",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/selenium-webdriver": "^4.1.22",
+    "@types/node": "^20.11.16",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "allure-jest": "^2.15.1",
+    "allure-js-commons": "^2.15.1",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+logs/
+allure-results/
+allure-report/
+allure-history/
+coverage/
+screenshots/
+*.js.map
